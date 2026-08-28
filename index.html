@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>船出の時間だ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1512;
+    --ink-soft:#5c5147;
+    --paper:#faf6ee;
+    --paper-dim:#f2e6d0;
+    --accent:#ff4d3d;
+    --accent-deep:#c92a1e;
+    --navy:#161042;
+    --navy-deep:#0a0726;
+    --plum:#4a1256;
+    --plum-deep:#260a30;
+    --gold:#ffb238;
+    --line-green:#06c755;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+    line-height:1.8;
+  }
+  .mincho{font-family:'Shippori Mincho B1',serif;}
+  section{
+    position:relative;
+    width:100%;
+    padding:120px 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+
+  /* ---------- 1. HERO ---------- */
+  #hero{
+    min-height:100svh;
+    background:
+      radial-gradient(120% 90% at 50% 100%, rgba(255,77,61,0.5), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 55%, #2b1a5e 100%);
+    color:#fdfbf5;
+    overflow:hidden;
+    padding-bottom:60px;
+  }
+  #hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 20%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 70% 15%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1.5px 1.5px at 85% 35%, rgba(255,255,255,.5), transparent),
+      radial-gradient(2px 2px at 40% 10%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1.5px 1.5px at 55% 28%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1.5px 1.5px at 10% 40%, rgba(255,255,255,.3), transparent);
+    opacity:.8;
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.5;}to{opacity:1;}}
+  .hero-inner{position:relative;z-index:2;}
+  .hero-eyebrow{
+    letter-spacing:.4em;
+    font-size:.75rem;
+    color:var(--gold);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp 1s ease forwards .2s;
+  }
+  .hero-title{
+    font-size:clamp(2.6rem, 8vw, 5.2rem);
+    font-weight:800;
+    letter-spacing:.06em;
+    line-height:1.35;
+    text-shadow:0 4px 40px rgba(255,77,61,.4);
+    opacity:0;
+    animation:fadeUp 1.2s ease forwards .4s;
+  }
+  .hero-title span{
+    display:block;
+    background:linear-gradient(90deg,#fff, var(--gold) 60%, var(--accent));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    margin-top:28px;
+    font-size:clamp(.95rem,2.4vw,1.15rem);
+    color:#cdd8e8;
+    opacity:0;
+    animation:fadeUp 1.2s ease forwards .7s;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .scroll-cue{
+    margin-top:64px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    color:var(--gold);
+    opacity:0;
+    animation:fadeUp 1s ease forwards 1.2s;
+  }
+  .scroll-cue span{
+    font-size:.7rem;
+    letter-spacing:.3em;
+  }
+  .arrow-pop{
+    width:46px;height:46px;
+    border-radius:50%;
+    background:linear-gradient(145deg,var(--accent),var(--accent-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(255,77,61,.5), inset 0 -3px 6px rgba(0,0,0,.2);
+    animation:bounce 1.6s ease-in-out infinite;
+    text-decoration:none;
+  }
+  .arrow-pop svg{width:20px;height:20px;}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(12px);}
+  }
+
+  /* ---------- 2. BIAS / PSYCHOLOGY ---------- */
+  #bias{
+    background:var(--paper);
+  }
+  .kicker{
+    font-size:.75rem;
+    letter-spacing:.35em;
+    color:var(--accent-deep);
+    font-weight:700;
+    margin-bottom:20px;
+  }
+  .bias-lines{
+    max-width:780px;
+  }
+  .bias-lines p{
+    font-size:clamp(1.4rem,3.6vw,2.1rem);
+    font-weight:700;
+    line-height:1.7;
+    margin-bottom:.4em;
+    opacity:.15;
+    transition:opacity .8s ease, transform .8s ease;
+    transform:translateY(14px);
+  }
+  .bias-lines p.in-view{opacity:1; transform:translateY(0);}
+  .bias-lines .stress{color:var(--accent-deep);}
+  .bias-note{
+    margin-top:56px;
+    font-size:.92rem;
+    color:var(--ink-soft);
+    max-width:560px;
+    opacity:.15;
+    transition:opacity .8s ease .1s, transform .8s ease .1s;
+    transform:translateY(14px);
+  }
+  .bias-note.in-view{opacity:1;transform:translateY(0);}
+  .bias-future{
+    margin-top:36px;
+    font-size:1.08rem;
+    font-weight:700;
+    color:var(--navy);
+    max-width:600px;
+  }
+
+  /* ---------- 3. CONTEXT / DREAM ---------- */
+  #context{
+    background:var(--paper-dim);
+  }
+  .context-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:960px;
+    margin:48px 0 64px;
+  }
+  .stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:28px 18px;
+    box-shadow:0 10px 30px rgba(11,37,69,.06);
+    opacity:.15;
+    transform:translateY(20px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .stat-card.in-view{opacity:1;transform:translateY(0);}
+  .stat-num{
+    font-size:2.1rem;
+    font-weight:900;
+    color:var(--accent-deep);
+  }
+  .stat-num small{font-size:1rem;font-weight:700;}
+  .stat-label{
+    margin-top:8px;
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+  .context-lead{
+    max-width:720px;
+    font-size:clamp(1.15rem,2.6vw,1.4rem);
+    font-weight:500;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .context-punch{
+    max-width:760px;
+    font-size:clamp(1.7rem,4.4vw,2.6rem);
+    font-weight:800;
+    line-height:1.6;
+    margin-top:36px;
+  }
+  .context-punch .mark{
+    background:linear-gradient(180deg, transparent 60%, rgba(255,178,56,.5) 60%);
+  }
+  @media(max-width:640px){
+    .context-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- 4'. VOICES (SOCIAL PROOF) ---------- */
+  #voices{
+    background:var(--paper-dim);
+  }
+  .voices-lead{
+    max-width:640px;
+    font-size:clamp(1.2rem,2.8vw,1.5rem);
+    font-weight:700;
+    margin-bottom:48px;
+  }
+  .voices-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:980px;
+    width:100%;
+  }
+  .voice-card{
+    background:#fff;
+    border-radius:16px;
+    padding:32px 24px;
+    box-shadow:0 10px 30px rgba(11,37,69,.06);
+    text-align:left;
+  }
+  .voice-before{
+    color:#94a3b8;
+    font-size:.9rem;
+    text-decoration:line-through;
+    text-decoration-color:rgba(148,163,184,.5);
+  }
+  .voice-arrow{
+    text-align:center;
+    color:var(--accent);
+    margin:14px 0;
+    font-weight:900;
+  }
+  .voice-after{
+    color:var(--ink);
+    font-weight:700;
+    font-size:1.02rem;
+  }
+  .voices-note{
+    margin-top:40px;
+    font-size:.8rem;
+    color:#8b94a1;
+    max-width:560px;
+  }
+  @media(max-width:640px){
+    .voices-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- 5. MESSAGE ---------- */
+  #message{
+    background:linear-gradient(180deg,var(--plum) 0%, var(--plum-deep) 100%);
+    color:#f4efe4;
+  }
+  .msg-quote{
+    max-width:760px;
+    font-size:clamp(1.5rem,4vw,2.3rem);
+    font-weight:700;
+    line-height:1.9;
+  }
+  .msg-quote em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .msg-crew{
+    margin-top:36px;
+    max-width:640px;
+    font-size:clamp(1.1rem,2.6vw,1.5rem);
+    font-weight:700;
+    line-height:1.9;
+    color:#f4efe4;
+  }
+  .msg-crew em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .msg-sign{
+    margin-top:40px;
+    font-size:.9rem;
+    letter-spacing:.15em;
+    color:#dcb8e0;
+  }
+
+  /* ---------- 6. CONTACT ---------- */
+  #contact{
+    background:
+      radial-gradient(55% 38% at 50% 60%, rgba(255,178,56,.2), transparent 70%),
+      var(--paper);
+    padding-bottom:100px;
+  }
+  .contact-title{
+    font-size:clamp(1.8rem,4.6vw,2.6rem);
+    font-weight:800;
+    margin-bottom:22px;
+  }
+  .contact-reassure{
+    max-width:600px;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--accent-deep);
+    margin-bottom:24px;
+  }
+  .contact-desc{
+    max-width:560px;
+    color:var(--ink-soft);
+    margin-bottom:48px;
+  }
+  .commit-block{
+    margin-bottom:56px;
+    padding:36px 28px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(11,37,69,.06);
+    max-width:520px;
+    width:100%;
+  }
+  .commit-q{
+    font-size:1.15rem;
+    font-weight:700;
+    margin-bottom:22px;
+  }
+  .commit-choices{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+  }
+  .commit-btn{
+    padding:12px 28px;
+    border-radius:999px;
+    border:2px solid var(--navy);
+    background:transparent;
+    font-weight:700;
+    font-size:.95rem;
+    color:var(--navy);
+    cursor:pointer;
+    transition:all .2s ease;
+    font-family:inherit;
+  }
+  .commit-btn:hover{
+    background:var(--navy);
+    color:#fff;
+  }
+  .commit-btn.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .commit-response{
+    margin-top:22px;
+    font-size:.95rem;
+    color:var(--ink-soft);
+    min-height:1.4em;
+    opacity:0;
+    transition:opacity .5s ease;
+  }
+  .commit-response.show{opacity:1;}
+
+  .contact-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    justify-content:center;
+    transition:filter .3s ease;
+  }
+  .contact-buttons.pulse .btn{
+    animation:pulseGlow 1.4s ease-in-out 2;
+  }
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.15);}
+    50%{box-shadow:0 12px 32px rgba(255,178,56,.6);}
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 32px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:1rem;
+    text-decoration:none;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(0,0,0,.15);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.2);}
+  .btn-line{background:var(--line-green);}
+  .btn-insta{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);}
+  .btn-primary{
+    padding:20px 46px;
+    font-size:1.15rem;
+    box-shadow:0 16px 36px rgba(221,42,123,.35);
+  }
+  .contact-buttons-sub{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin-top:16px;
+  }
+  .btn-secondary{
+    padding:11px 22px;
+    font-size:.82rem;
+    opacity:.72;
+    box-shadow:none;
+  }
+  .btn-secondary:hover{opacity:1;transform:translateY(-2px);}
+  .contact-microcopy{
+    margin-top:26px;
+    font-size:.85rem;
+    color:var(--ink-soft);
+  }
+  .contact-microcopy-sub{
+    margin-top:14px;
+    font-size:.78rem;
+    color:#9aa3ad;
+  }
+  .contact-footer{
+    margin-top:80px;
+    font-size:.75rem;
+    color:#9aa3ad;
+    letter-spacing:.1em;
+  }
+
+  .reveal{opacity:.15;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ① 船出の時間だ -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow mincho">SETTING SAIL</p>
+    <h1 class="hero-title mincho">
+      <span>船出の</span>
+      <span>時間だ。</span>
+    </h1>
+    <p class="hero-sub">港に停まったままの船は、安全だが、どこへも行けない。</p>
+  </div>
+  <a href="#bias" class="scroll-cue" aria-label="次のセクションへスクロール">
+    <span>SCROLL</span>
+    <span class="arrow-pop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v16M6 14l6 6 6-6"/>
+      </svg>
+    </span>
+  </a>
+</section>
+
+<!-- ③ 現状維持バイアスへの刺激 -->
+<section id="bias">
+  <p class="kicker">TO YOUR BRAIN</p>
+  <div class="bias-lines">
+    <p class="reveal">脳は、変化を「危険」だと判断するようにできている。</p>
+    <p class="reveal">だから「今のままでいい」と、いつも囁いてくる。</p>
+    <p class="reveal">それは弱さじゃない。<span class="stress">人間の初期設定</span>だ。</p>
+  </div>
+  <p class="bias-note reveal">
+    脳の構造やこれまでの教育が示すのは、変わらないことを選ぶのは自然なことだという事実。<br>
+    でも「自然なこと」と「本当に望んでいること」は、いつも同じとは限らない。
+  </p>
+  <p class="bias-future reveal">
+    1年後の今日、あなたはこの瞬間をどう振り返っているだろう。<br>
+    「あのとき、動いてよかった」だろうか。それとも「またか」だろうか。
+  </p>
+</section>
+
+<!-- ④ 現代日本の状況 + 夢は叶えていくもの -->
+<section id="context">
+  <p class="kicker">NOW, AND FROM HERE</p>
+  <p class="context-lead reveal">
+    生成AIが登場し、わずか数年で仕事の景色は一変した。<br>
+    "今の常識"が、数年後も常識のままとは限らない時代になった。
+  </p>
+
+  <div class="context-grid">
+    <div class="stat-card">
+      <div class="stat-num">2022<small>年〜</small></div>
+      <div class="stat-label">生成AIが登場し、社会の「当たり前」が塗り替わり始めた</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10<small>年後には</small></div>
+      <div class="stat-label">今ある仕事の多くが、姿を変えると言われている</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1<small>つの正解はない</small></div>
+      <div class="stat-label">変化に対応する力こそが、これからの武器になる</div>
+    </div>
+  </div>
+
+  <p class="context-punch reveal">
+    だからこそ、<span class="mark">やりたいこと・夢・目標は</span><br>
+    "待つもの"ではなく、<br>
+    <span class="mark">自分の手で叶えていくもの</span>になった。
+  </p>
+</section>
+
+<!-- ④' メッセージ -->
+<section id="message">
+  <p class="msg-quote reveal">
+    誰かの正解より、<em>あなたの本音</em>を。<br>
+    完璧なタイミングなんて、<em>待っていても来ない</em>。<br>
+    今日という日が、いちばん早い一日だ。
+  </p>
+  <p class="msg-crew reveal">
+    一人の航海じゃない。<br>
+    同じ方向を見て、<em>一緒に漕ぐ仲間</em>がいる。
+  </p>
+  <p class="msg-sign reveal">— 船出の時間だ。</p>
+</section>
+
+<!-- ④'' 社会的証明 -->
+<section id="voices">
+  <p class="kicker">YOU'RE NOT ALONE</p>
+  <p class="voices-lead reveal">最初の一歩を踏み出せずにいたのは、あなただけじゃない。</p>
+  <div class="voices-grid">
+    <div class="voice-card reveal">
+      <p class="voice-before">「今のままでいい」と、自分に言い聞かせていた。</p>
+      <div class="voice-arrow">↓</div>
+      <p class="voice-after">話してみたら、思っていたより怖くなかった。</p>
+    </div>
+    <div class="voice-card reveal">
+      <p class="voice-before">迷いを、誰にも言えずに抱えていた。</p>
+      <div class="voice-arrow">↓</div>
+      <p class="voice-after">言葉にした瞬間、少し前に進めた。</p>
+    </div>
+    <div class="voice-card reveal">
+      <p class="voice-before">きっかけがないまま、時間だけが過ぎていた。</p>
+      <div class="voice-arrow">↓</div>
+      <p class="voice-after">最初の一歩は、想像より小さくてよかった。</p>
+    </div>
+  </div>
+  <p class="voices-note reveal">※多くの方がたどる、心境の変化のパターンです。あなたの想いも、ぜひ聞かせてください。</p>
+</section>
+
+<!-- ⑤ お問い合わせ -->
+<section id="contact">
+  <p class="kicker">SET SAIL WITH US</p>
+  <h2 class="contact-title reveal">あなたの想いと、一緒にご連絡ください。</h2>
+  <p class="contact-reassure reveal">
+    不安があっても、大丈夫。<br>
+    その不安ごと寄り添って、一緒に楽しんで、一緒にワクワクしていきたい。
+  </p>
+  <p class="contact-desc reveal">
+    夢でも、迷いでも、まだ言葉になっていない想いでも構いません。<br>
+    まずは話を聞かせてください。
+  </p>
+  <div class="commit-block reveal">
+    <p class="commit-q">小さくても大きくても、叶えてみたいことがある。</p>
+    <div class="commit-choices">
+      <button type="button" class="commit-btn" data-answer="yes">はい</button>
+      <button type="button" class="commit-btn" data-answer="no">今は違う</button>
+    </div>
+    <p class="commit-response" id="commitResponse"></p>
+  </div>
+
+  <div class="contact-buttons reveal" id="contactButtons">
+    <a class="btn btn-insta btn-primary" href="https://www.instagram.com/keiyuuuukai?igsi=MWVsOGdxa293bWEwNg%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+      Instagramでフォロー
+    </a>
+  </div>
+  <p class="contact-microcopy reveal">まずはフォローするだけでもOK。DMは気が向いたときで大丈夫です。</p>
+  <div class="contact-buttons-sub reveal">
+    <a class="btn btn-line btn-secondary" href="https://line.me/ti/p/nhwZ5KWpav" target="_blank" rel="noopener">
+      LINEで話す
+    </a>
+  </div>
+  <p class="contact-microcopy-sub reveal">LINEは個人アカウントに直接つながります。かしこまらず、気軽にご連絡ください。</p>
+  <p class="contact-footer">© 船出の時間だ</p>
+</section>
+
+<script>
+  const targets = document.querySelectorAll('.reveal, .bias-lines p, .bias-note, .stat-card');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+      }
+    });
+  }, {threshold:.25});
+  targets.forEach(t=>io.observe(t));
+
+  const commitButtons = document.querySelectorAll('.commit-btn');
+  const commitResponse = document.getElementById('commitResponse');
+  const contactButtons = document.getElementById('contactButtons');
+  commitButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      commitButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      commitResponse.textContent = btn.dataset.answer === 'yes'
+        ? 'その気持ちを、下のボタンから聞かせてください。'
+        : 'それでも、ここまで読んでくれた。それもきっと、何かのサインです。';
+      commitResponse.classList.add('show');
+      contactButtons.classList.remove('pulse');
+      void contactButtons.offsetWidth;
+      contactButtons.classList.add('pulse');
+    });
+  });
+</script>
+
+</body>
+</html>
